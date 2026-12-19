@@ -66,6 +66,22 @@ Tất cả 26 màn hình được mở thật trên Google Chrome headless (1440
 | **UI-25** | `/manager/prices/new` & `/:id/edit` | Form quy tắc giá (`Day type`, `Start time`, `End time`, `Hourly rate`, `Effective from`, `Review rule`). | **PASS** |
 | **Mobile 390 px** | `/`, `/courts`, `/my-bookings`, `/staff/*`, `/manager/*` | Menu thu gọn bằng nút hamburger; lưới sân và bảng cuộn ngang trong vùng riêng (`scrollWidth = 390`); đơn đặt sân chuyển dạng thẻ với `View details` và `Request Cancellation` hiển thị trực tiếp. | **PASS** |
 
+### 3.1. Ảnh chụp bằng chứng đã lưu (`docs/evidence/`) & kiểm tra Accessibility (ARIA / Bàn phím)
+
+- **Ảnh chụp màn hình đã lưu (ẩn dữ liệu nhạy cảm, đối chiếu ở `1440 px` và `390 px`)**:
+  - Lịch sân: [01-courts-1440.png](evidence/01-courts-1440.png), [02-courts-390.png](evidence/02-courts-390.png)
+  - Đơn có nút hủy & đơn đang chờ: [03-my-bookings-1440.png](evidence/03-my-bookings-1440.png), [04-my-bookings-390.png](evidence/04-my-bookings-390.png), [05-cancel-dialog-1440.png](evidence/05-cancel-dialog-1440.png)
+  - Cập nhật hồ sơ: [06-edit-profile-1440.png](evidence/06-edit-profile-1440.png), [07-edit-profile-390.png](evidence/07-edit-profile-390.png)
+  - Thao tác lễ tân & duyệt hủy: [08-staff-bookings-1440.png](evidence/08-staff-bookings-1440.png), [09-staff-cancellations-1440.png](evidence/09-staff-cancellations-1440.png)
+  - Bảng giá & quản lý tài khoản: [10-manager-prices-1440.png](evidence/10-manager-prices-1440.png), [11-manager-accounts-1440.png](evidence/11-manager-accounts-1440.png)
+- **Kiểm tra cây Accessibility (Chrome CDP `Accessibility.getFullAXTree`) & bàn phím**:
+  - Kiểm tra 13 ngữ cảnh gồm `/courts` (`1440`/`390`), `/my-bookings` (`1440`/`390`), `/my-profile/edit` (`1440`/`390`), `/staff/bookings`, `/staff/cancellations`, `/manager/prices`, `/manager/accounts` và 3 hộp thoại chính (`CancellationDialog`, `ConfirmActionDialog`, `AccountStatusDialog`).
+  - Kết quả: **`0` điều khiển thiếu nhãn** (`unnamedControlsTotal = 0`), **`0` lỗi tràn ngang**, **`0` ngoại lệ trang**; các hộp thoại khai báo đúng `role="dialog"` kèm tiêu đề (`Request Cancellation`, `Confirm booking?`, `Disable account?`) và đóng sạch bằng phím `Escape`.
+- **Kiểm thử mô phỏng 24 giờ cho `database/02_demo_bookings.sql`**:
+  - Chạy mô phỏng toàn bộ **48 kịch bản** (`24 khung giờ 00:00–23:59 VN × Ngày thường / Cuối tuần`) trực tiếp trong transaction `ROLLBACK` trên SQL Server (`RallyCourt_Preview`) với đầy đủ ràng buộc `CHECK`/`FK`: **`48/48` PASS**, **`0` trùng lịch**, **`48/48` chèn hợp lệ cặp ranh giới 4 giờ (`Free`/`Late`)**.
+- **Kiểm thử cài mới sạch từ GitHub (`git clone` + `npm ci`)**:
+  - Clone mới từ `https://github.com/haonganh/MSIS5723.R11.CTTT.git`, chạy `npm ci` (root, `backend`, `frontend`), `npm run build`, `npm run lint` và `npm test` (chạy sạch không cần `backend/.env` nhờ nạp lười cấu hình môi trường cho unit test trong khi vẫn kiểm tra chặt ngay khi khởi động server).
+
 ---
 
 ## 4. Checklist nghiệm thu T01–T24 (TRACEABILITY.md)

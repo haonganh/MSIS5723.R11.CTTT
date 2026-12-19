@@ -3,26 +3,28 @@ import { env } from './env.js';
 
 export type DbExecutor = sql.ConnectionPool | sql.Transaction;
 
-const dbConfig: sql.config = {
-  server: env.DB_SERVER,
-  port: env.DB_PORT,
-  database: env.DB_DATABASE,
-  user: env.DB_USER,
-  password: env.DB_PASSWORD,
-  pool: {
-    max: 15,
-    min: 1,
-    idleTimeoutMillis: 30000,
-  },
-  options: {
-    encrypt: env.DB_ENCRYPT,
-    trustServerCertificate: env.DB_TRUST_SERVER_CERTIFICATE,
-    useUTC: true,
-    enableArithAbort: true,
-  },
-  connectionTimeout: 15000,
-  requestTimeout: 15000,
-};
+function buildDbConfig(): sql.config {
+  return {
+    server: env.DB_SERVER,
+    port: env.DB_PORT,
+    database: env.DB_DATABASE,
+    user: env.DB_USER,
+    password: env.DB_PASSWORD,
+    pool: {
+      max: 15,
+      min: 1,
+      idleTimeoutMillis: 30000,
+    },
+    options: {
+      encrypt: env.DB_ENCRYPT,
+      trustServerCertificate: env.DB_TRUST_SERVER_CERTIFICATE,
+      useUTC: true,
+      enableArithAbort: true,
+    },
+    connectionTimeout: 15000,
+    requestTimeout: 15000,
+  };
+}
 
 let pool: sql.ConnectionPool | null = null;
 
@@ -30,7 +32,7 @@ export async function connectDb(): Promise<sql.ConnectionPool> {
   if (pool && pool.connected) {
     return pool;
   }
-  const nextPool = new sql.ConnectionPool(dbConfig);
+  const nextPool = new sql.ConnectionPool(buildDbConfig());
   await nextPool.connect();
   await nextPool.request().query('SELECT 1 AS ok');
   pool = nextPool;

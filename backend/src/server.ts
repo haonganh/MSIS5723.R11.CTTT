@@ -1,11 +1,12 @@
 import type http from 'node:http';
-import { env } from './config/env.js';
+import { env, loadEnv } from './config/env.js';
 import { closeDb, connectDb } from './config/db.js';
 import { createApp } from './app.js';
 
 let server: http.Server | null = null;
 
 async function start(): Promise<void> {
+  loadEnv();
   await connectDb();
   const app = createApp();
 
