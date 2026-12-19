@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --rc-bg: #F4F6F2;
+  --rc-surface: #FFFFFF;
+  --rc-ink: #142E29;
+  --rc-muted: #5C706A;
+  --rc-border: #DCE4DF;
+  --rc-primary: #00694E;
+  --rc-primary-hover: #005740;
+  --rc-dark: #064739;
+  --rc-sidebar: #073F34;
+  --rc-sidebar-active: #215B4D;
+  --rc-lime: #CEFC64;
+  --rc-mint-soft: #DFF2EA;
+  --rc-table-head: #F3F5F3;
+  --rc-radius-card: 17px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--rc-bg);
+    color: var(--rc-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+  }
+
+  * {
+    border-color: var(--rc-border);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rc-primary);
+    outline-offset: 2px;
+  }
+}
+
+.rc-card {
+  background-color: var(--rc-surface);
+  border: 1px solid var(--rc-border);
+  border-radius: var(--rc-radius-card);
+}
+
+.rc-maintenance-cell {
+  background-color: #EFEFEF;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(20, 46, 41, 0.06) 6px,
+    rgba(20, 46, 41, 0.06) 8px
+  );
+}
+
+/* CSS Badminton Court graphic matching V2 UI-01..05 */
+.rc-court-graphic {
+  position: relative;
+  background: linear-gradient(135deg, #067A55 0%, #05694A 100%);
+  border: 2.5px solid #CEFC64;
+  box-shadow: inset 0 0 0 1px rgba(206, 252, 100, 0.15);
+}
+
+.rc-court-graphic::before {
+  content: '';
+  position: absolute;
+  inset: 0 10%;
+  border-left: 2px solid rgba(206, 252, 100, 0.85);
+  border-right: 2px solid rgba(206, 252, 100, 0.85);
+  pointer-events: none;
+}
+
+.rc-court-net {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 50%;
+  height: 6px;
+  background: #FFFFFF;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.rc-court-service-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30%;
+  height: 2px;
+  background: rgba(206, 252, 100, 0.85);
+}
+
+.rc-court-service-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30%;
+  height: 2px;
+  background: rgba(206, 252, 100, 0.85);
+}
+
+.rc-court-center-top {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 30%;
+  width: 2px;
+  background: rgba(206, 252, 100, 0.85);
+  transform: translateX(-50%);
+}
+
+.rc-court-center-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 30%;
+  width: 2px;
+  background: rgba(206, 252, 100, 0.85);
+  transform: translateX(-50%);
+}
+

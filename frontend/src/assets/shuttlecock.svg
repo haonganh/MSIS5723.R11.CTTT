@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+  <g transform="rotate(28 130 130)">
+    <!-- Soft drop shadow -->
+    <ellipse cx="132" cy="194" rx="40" ry="30" fill="#043026" opacity="0.35"/>
+
+    <!-- Back feathers -->
+    <path d="M90 150 L54 44 C50 32 64 22 76 28 L108 142 Z" fill="#FBFDF8" stroke="#083B30" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M170 150 L206 44 C210 32 196 22 184 28 L152 142 Z" fill="#FBFDF8" stroke="#083B30" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Middle feathers -->
+    <path d="M104 150 L82 34 C80 20 98 14 110 22 L124 146 Z" fill="#FBFDF8" stroke="#083B30" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M156 150 L178 34 C180 20 162 14 150 22 L136 146 Z" fill="#FBFDF8" stroke="#083B30" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Center feather -->
+    <path d="M114 150 L114 26 C114 14 146 14 146 26 L146 150 Z" fill="#FFFFFF" stroke="#083B30" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Thread rings across skirt -->
+    <path d="M77 98 Q130 112 183 98" stroke="#083B30" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <path d="M88 128 Q130 140 172 128" stroke="#083B30" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Cork base (lime) -->
+    <path d="M92 152 L168 152 L166 178 C164 205 148 220 130 220 C112 220 96 205 94 178 Z" fill="#CEFC64" stroke="#083B30" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Band above cork -->
+    <path d="M92 152 Q130 162 168 152 L167 166 Q130 176 93 166 Z" fill="#00694E" stroke="#083B30" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>
